@@ -9,6 +9,8 @@
 
 ## Установка
 
+Для запуска тестов нужен **Node.js 22+** (Cucumber 13 поддерживает только Node 22, 24 и >=26).
+
 Тестовые пакеты (`@playwright/test`, `@cucumber/cucumber`, `tsx`) уже указаны в `devDependencies` — достаточно выполнить:
 
 ```bash

@@ -1,7 +1,10 @@
-import { Before, After, BeforeAll, AfterAll, setWorldConstructor, World } from '@cucumber/cucumber';
+import { Before, After, BeforeAll, AfterAll, setDefaultTimeout, setWorldConstructor, World } from '@cucumber/cucumber';
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { mockBackend, mockAuth, stubSpeech } from '../../support/mock-backend';
+
+// Холодный старт next dev и первые запросы в CI могут занимать больше стандартных 5 секунд Cucumber.
+setDefaultTimeout(60_000);
 
 const BASE_URL = process.env.E2E_BASE_URL || 'http://localhost:3000';
 

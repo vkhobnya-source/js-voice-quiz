@@ -49,6 +49,8 @@ docker-compose.yml, Dockerfile   локальный стек из пяти се�
 
 E2E на Playwright и BDD на Cucumber — с моками бэкенда и озвучки, запускаются без настройки Supabase:
 
+Нужен Node.js 22+ (требование Cucumber 13):
+
 ```bash
 npm ci
 npx playwright install chromium
