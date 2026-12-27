@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* ────────────────────────────────────────────────────────────────────────
+   Design theme: Bold geometric / agency. Loud creative-agency energy: oversized geometric type, orange against electric blue, confident asymmetry.
+   This palette is the project's identity — build to these variables (e.g.
+   className="bg-[var(--card)] text-[var(--fg)] border-[var(--border)]" or
+   style={{ background: 'var(--primary)' }}). Fonts load in app/layout.tsx —
+   keep that <link>. Extend the palette as the app grows, but stay on-theme.
+   ──────────────────────────────────────────────────────────────────────── */
+:root {
+  --bg: #f1efe9;
+  --fg: #111111;
+  --primary: #ff4d00;
+  --primary-fg: #ffffff;
+  --accent: #1400ff;
+  --muted: #e6e3da;
+  --muted-fg: #555555;
+  --border: #111111;
+  --card: #ffffff;
+  --radius: 4px;
+  --font-display: 'Syne', system-ui, -apple-system, sans-serif;
+  --font-body: 'Archivo', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}

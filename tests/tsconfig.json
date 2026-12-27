@@ -1,0 +1,12 @@
+// Отдельная настройка TypeScript для тестов — чтобы они не влияли на сборку приложения.
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "noEmit": true,
+    "jsx": "preserve"
+  },
+  "include": ["**/*.ts"]
+}
