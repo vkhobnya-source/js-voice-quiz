@@ -16,6 +16,11 @@ build/
 npm-debug.log*
 yarn-error.log*
 
+# Отчёты и артефакты тестов
+playwright-report/
+test-results/
+blob-report/
+
 # Системные файлы
 .DS_Store
 Thumbs.db

@@ -45,6 +45,18 @@ docker/         генерация ключей и конфиг шлюза nginx
 docker-compose.yml, Dockerfile   локальный стек из пяти сервисов
 ```
 
+## Тесты
+
+E2E на Playwright и BDD на Cucumber — с моками бэкенда и озвучки, запускаются без настройки Supabase:
+
+```bash
+npm ci
+npx playwright install chromium
+npm test            # E2E + BDD; по отдельности: npm run test:e2e и npm run test:bdd
+```
+
+Подробности — в `TESTING.md`. В GitHub Actions (`.github/workflows/ci.yml`) прогоняются сборка, типы и оба набора тестов.
+
 ## Технологии
 
 Next.js, React, TypeScript, Tailwind CSS, Supabase (Postgres + Auth), Docker (Postgres, PostgREST, GoTrue, nginx).

@@ -1,10 +1,14 @@
 {
-  "name": "coddy-app",
+  "name": "js-voice-quiz",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start -p 3000"
+    "start": "next start -p 3000",
+    "test:e2e": "playwright test --project=chromium",
+    "test:e2e:ui": "playwright test --ui",
+    "test:bdd": "tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js -c cucumber.mjs",
+    "test": "npm run test:e2e && npm run test:bdd"
   },
   "dependencies": {
     "next": "^15.0.0",
@@ -12,11 +16,14 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "tailwindcss": "^4.0.0",
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.0.0",
-    "typescript": "^5.7.2",
     "@types/node": "^22.10.1",
     "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0"
+    "@types/react-dom": "^18.3.0",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7.2"
   }
 }

@@ -1,8 +1,19 @@
 # Полный код тестового набора (Playwright TS + Cucumber)
 
-> Эти файлы **нельзя** хранить в этом репозитории как `.ts`: облачная сборка превью не может
-> установить пакеты `@playwright/test` и `@cucumber/cucumber`, и любой импорт из них ломает сборку.
-> Скопируйте файлы ниже в локальную копию проекта, установите пакеты — и тесты запустятся.
+> **Обновление (в GitHub-репозитории и локальной копии):** тестовые `.ts`-файлы уже распакованы
+> в репозиторий (`playwright.config.ts`, `tests/...`), а `@playwright/test`, `@cucumber/cucumber` и `tsx`
+> добавлены в `devDependencies` и `package.json`. Запуск — `npm test` (или `npm run test:e2e` / `npm run test:bdd`).
+> Раздел ниже сохранён как справка для синхронизации с облачным проектом Coddy Build (где тестовые зависимости
+> нельзя держать в `package.json`, иначе ломается облачное превью).
+>
+> По сравнению с исходными вставками ниже в реальные файлы внесены исправления, найденные при локальном прогоне:
+> 1. `stubSpeech` переопределяет `window.speechSynthesis` через `Object.defineProperty` (в Chromium это getter без setter).
+> 2. В `auth.spec.ts` `getByText('Voice Lab', { exact: true })` и `mockAuth(page, 'interview@example.com')`.
+> 3. В `interview.spec.ts` кнопки интервью ищутся внутри модальной панели (`div.fixed.inset-0`), а не всей страницы.
+> 4. В `cucumber.mjs` убран двойной `default` (`export default { default: ... }` не работает в ESM-профилях Cucumber).
+> 5. В `steps.ts` `expect` импортируется из `@playwright/test`, а не из `@cucumber/cucumber`.
+> 6. Тестовые env Supabase подставляются по умолчанию в `playwright.config.ts` и `support.ts`, а сервер для Cucumber
+>    автоматически стартует/останавливается в `support.ts`.
 
 ## 0. Установка (локально)
 
